@@ -1,4 +1,6 @@
-# P5 (4% of grade): Spark And Hive
+# DRAFT.  Don't start yet!
+
+# P5 (3% of grade): Spark And Hive
 
 ## Overview
 

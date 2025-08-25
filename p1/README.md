@@ -1,4 +1,6 @@
-# P1 (4% of grade): Counting Loans with Dockerized Shell Script
+# DRAFT.  Don't start yet!
+
+# P1 (3% of grade): Counting Loans with Dockerized Shell Script
 
 ## Overview
 

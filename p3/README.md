@@ -1,4 +1,6 @@
-# P3 (4% of grade): Large, Thread-Safe Tables
+# DRAFT.  Don't start yet!
+
+# P3 (3% of grade): Large, Thread-Safe Tables
 
 ## Overview
 

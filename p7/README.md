@@ -1,4 +1,6 @@
-# P7 (4% of grade): Kafka, Weather Data
+# DRAFT.  Don't start yet!
+
+# P7 (3% of grade): Kafka, Weather Data
 
 ## Overview
 

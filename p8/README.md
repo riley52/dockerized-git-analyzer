@@ -1,4 +1,6 @@
-# P8 (4% of grade): Google Cloud Services
+# DRAFT.  Don't start yet!
+
+# P8 (3% of grade): Google Cloud Services
 
 ## Overview
 

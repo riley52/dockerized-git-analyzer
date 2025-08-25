@@ -1,4 +1,6 @@
-# P6 (4% of grade): Cassandra, Weather Data
+# DRAFT.  Don't start yet!
+
+# P6 (3% of grade): Cassandra, Weather Data
 
 ## Overview
 

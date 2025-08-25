@@ -1,4 +1,6 @@
-# P1 (4% of grade): gRPC and Containers
+# DRAFT.  Don't start yet!
+
+# P2 (3% of grade): gRPC and Containers
 
 ## Overview
 

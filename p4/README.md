@@ -1,4 +1,6 @@
-# P4 (4% of grade): SQL and HDFS
+# DRAFT.  Don't start yet!
+
+# P4 (3% of grade): SQL and HDFS
 
 ## Overview
 
