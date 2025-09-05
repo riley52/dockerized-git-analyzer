@@ -1,102 +1,122 @@
-# DRAFT.  Don't start yet!
+# DRAFT!  Don't start yet.
 
-# P1 (3% of grade): Counting Loans with Dockerized Shell Script
+# P1 (3% of grade): Docker-Based Tools
 
 ## Overview
 
-In this project, you'll setup your programming environment for the
-first part of the semester (virtual machine, Docker).  You'll practice
-writing some shell commands to download a zipped file and search
-(grep) through its contents.  You'll automate these steps with a shell
-script.  The shell script may depend on other programs (like `unzip`),
-so you'll deploy it as a Docker image with the necessary installs.
+In this project, you'll practice using Docker and shell scripts.  You'll build a dockerized tool that clones a git repo, extracts the difference between two branches, then summarizes the difference with the help of a small LLM (large language model).
 
 Learning objectives:
-* deploy a virtual machine in the cloud
-* follow a complicated series of steps to install Docker
-* write a shell script to automate several bash commands
-* bundle a shell script up as a Docker image/container
+* follow directions to install Docker
+* write Dockerfiles to define how to build Docker images
+* use redirection and piping techniques to send data between files/proceses
+* write a simple bash script
 
 Before starting, please review the [general project directions](../projects.md).
 
 ## Corrections/Clarifications
 
-* Jan 30: fix script name (count.sh to multi.sh) in part 4
-* Jan 30: update general project specifications to say "Clone with SSH" instead of "Clone with HTTPS"
+* none yet
 
-## Prepare: Virtual Machine Connection
+## AI Usage
 
-## Part 1: Download Script
+For this project, you must use Google Gemini (as provided by the University: https://it.wisc.edu/generative-ai-services-uw-madison/).  You may not use any other AI assistance.
 
-Write a `download.sh` bash script that downloads the following:
+Fill in question answers about your interactions with Geminin as you go in `ai.md`.
 
-* https://pages.cs.wisc.edu/~harter/cs544/data/wi2021.csv.gz
-* https://pages.cs.wisc.edu/~harter/cs544/data/wi2022.csv.gz
-* https://pages.cs.wisc.edu/~harter/cs544/data/wi2023.csv.gz
+## Part 1: Docker Install
 
-Your script should then decompress each of these (you can use `man gzip` to
-learn more about how to do this).
-
-The `download.sh` file should then create a single `wi.txt` file
-containing the contents of all three files consecutively.
-
-Your `download.sh` should have a shebang line so it runs with bash.
-
-## Part 2: Multi Script
-
-Write a `multi.sh` script first uses `download.sh` to generate wi.txt, then
-counts the number of lines in wi.txt containing the text "Multifamily"
-(any case).  Your script should output/print the correct number; it is
-OK it generates additional output.
-
-Your `multi.sh` should have a shebang line so it runs with bash.  Make
-it executable.
-
-## Part 3: Docker Install
-
-Carefully follow the directions here to install Docker 27.2.0 and Compose 2.29.2 on your virtual machine: https://docs.docker.com/engine/install/ubuntu/
+Carefully follow the directions here to install Docker on your virtual machine: https://docs.docker.com/engine/install/ubuntu/
 
 Notes:
 * there are several different approaches described under "Installation methods".  Use the directions under "Install using the apt repository".  Make sure you don't keep going after you reach "Install from a package"
 * the first step under "Install Docker Engine" has two options: "Latest" or "Specific version".  Choose **"Specific version"**
-* here is the command to get the required versions: `sudo apt-get install docker-ce=5:27.5.1-1~ubuntu.24.04~noble docker-ce-cli=5:27.5.1-1~ubuntu.24.04~noble containerd.io docker-buildx-plugin docker-compose-plugin=2.32.4-1~ubuntu.24.04~noble`
+* here is the command to get the required versions: `sudo apt-get install docker-ce=5:28.4.0-1~ubuntu.24.04~noble docker-ce-cli=5:28.4.0-1~ubuntu.24.04~noble containerd.io docker-buildx-plugin docker-compose-plugin`
 
-To avoid needing to run every Docker command with root, there are a
-few more steps you should do here:
+To avoid needing to run every Docker command with root, there are a few more steps you should do here:
 https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user
 (don't go beyond the "Manage Docker as a non-root user" section).
 
-Create some more files so we can check your Docker install:
+Create some files to verify your Docker installation:
 
 ```
 docker version > docker.txt
 docker compose version > compose.txt
 ```
 
-## Part 4: Docker Image
+## Part 2: Docker Image: ollama base
 
-Create a `Dockerfile` that starts from a base image of your choosing
-and includes your `multi.sh` file.  The Dockerfile should do any
-installs needed for your script to run.
-
-You should be able to create an image and container like this:
+Write a Dockerfile named "Dockerfile.ollama" that can be built like this:
 
 ```
-docker build . -t p1
-docker run p1
+docker build -f Dockerfile.ollama -t p1-ollama .
 ```
 
-It's OK if there is extra output besides the actual count.
+It should start from the latest LTS version of Ubuntu.  Inside the
+image, you should have ollama installed, with the "gemma3:1b" model
+already pulled.
+
+Ask Geminini to explain how to install, run, and prompt ollama.  Also
+prompt it to generate the Dockerfile for you.  Answer some questions
+about this in `ai.md`.  Brainstorm with Gemini about how to manually
+verify the Dockerfile does what you want before proceeding to part 3.
+
+## Part 3: Analyzer Script
+
+Look at this repo:
+https://git.doit.wisc.edu/cdis/cs/courses/cs544/misc/calculator.
+There are a few branches.  Browse through them.
+
+Write an `analyze.sh` bash script that clones the repo, compares the
+`fix` branch to the `main` branch with a git diff, and generates a
+"prompt.txt" file (using both `>` and `>>` redirection).  The file
+should be formatted file should look like this:
+
+```
+Summarize the following code diff:
+<git diff output here...>
+```
+
+Use `cat` and a pipe (`|`) to send the prompt to `ollama` to get a
+summary of the code change.  Note that even though gemma3:1b is quite
+small, it will run slowly on your VM because we only have access to
+CPUs (it would be much faster on a GPU).
+
+Gemini might be useful with some of the following:
+* explain the concept of git remotes
+* how to compare remote branches via diff
+* how to wait a while to give a server (ollama) a chance to startup before you try to communite with it
+* other...
+
+**Requirements:** `analyze.sh` must use each of the following in a sensible way:
+ * use both `>` and `>>` (for making prompt.py)
+ * use `&` and `&>` to run `ollama serve` in the background and record it's output
+ * usel `cat` and `|` to send the prompt to `ollama run ...`
+
+## Part 4: Docker Image: analyzer
+
+Create a `Dockerfile.analyzer` Dockerfile with `analyze.sh` and the
+necessary software installed so we can simply run the following to get
+an English description of the difference between the `fix` and `main`
+branches.
+
+```
+docker build -f Dockerfile.analyzer -t p1-analyzer .
+docker run p1-analyzer
+```
 
 ## Submission
 
-Read the directions [here](../projects.md) about how to create the
-repo.
+Read the directions [here](../projects.md) about how to create the repo.
 
-At a minimum, your submission repo should contain the following:
-`docker.txt`, `compose.txt`, `download.sh`, `multi.sh`, and
-`Dockerfile`.
+Your submission repo should contain the following files:
+* `docker.txt` - Docker version output
+* `compose.txt` - Docker Compose version output  
+* `Dockerfile.ollama` - Base image with ollama and gemma3:1b
+* `Dockerfile.analyzer` - Analyzer image that builds on ollama image
+* `analyze.sh` - Startup script for the analyzer container
+* `ai.md` - Answers about your AI usage
 
 ## Tester
 
-See the general testing directions [here](../projects.md).
+Details coming soon...
