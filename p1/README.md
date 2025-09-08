@@ -22,16 +22,16 @@ Before starting, please review the [general project directions](../projects.md).
 
 For this project, you must use Google Gemini (as provided by the University: https://it.wisc.edu/generative-ai-services-uw-madison/).  You may not use any other AI assistance.
 
-Fill in question answers about your interactions with Geminin as you go in `ai.md`.
+Fill in question answers about your interactions with Gemini as you go in [`ai.md`](ai.md).
 
 ## Part 1: Docker Install
 
 Carefully follow the directions here to install Docker on your virtual machine: https://docs.docker.com/engine/install/ubuntu/
 
 Notes:
-* there are several different approaches described under "Installation methods".  Use the directions under "Install using the apt repository".  Make sure you don't keep going after you reach "Install from a package"
-* the first step under "Install Docker Engine" has two options: "Latest" or "Specific version".  Choose **"Specific version"**
-* here is the command to get the required versions: `sudo apt-get install docker-ce=5:28.4.0-1~ubuntu.24.04~noble docker-ce-cli=5:28.4.0-1~ubuntu.24.04~noble containerd.io docker-buildx-plugin docker-compose-plugin`
+* There are several different approaches described under "Installation methods".  Use the directions under "Install using the apt repository".  Make sure you don't keep going after you reach "Install from a package".
+* The first step under "Install Docker Engine" has two options: "Latest" or "Specific version".  Choose **"Specific version"**.
+* Here is the command to get the required version: `sudo apt-get install docker-ce=5:28.4.0-1~ubuntu.24.04~noble docker-ce-cli=5:28.4.0-1~ubuntu.24.04~noble containerd.io docker-buildx-plugin docker-compose-plugin`.
 
 To avoid needing to run every Docker command with root, there are a few more steps you should do here:
 https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user
@@ -69,8 +69,8 @@ There are a few branches.  Browse through them.
 
 Write an `analyze.sh` bash script that clones the repo, compares the
 `fix` branch to the `main` branch with a git diff, and generates a
-"prompt.txt" file (using both `>` and `>>` redirection).  The file
-should be formatted file should look like this:
+"prompt.txt" file (using both `>` and `>>` redirections).  The file
+should be formatted to look like this:
 
 ```
 Summarize the following code diff:
@@ -89,7 +89,7 @@ Gemini might be useful with some of the following:
 * other...
 
 **Requirements:** `analyze.sh` must use each of the following in a sensible way:
- * use both `>` and `>>` (for making prompt.py)
+ * use both `>` and `>>` (for making prompt.txt)
  * use `&` and `&>` to run `ollama serve` in the background and record it's output
  * usel `cat` and `|` to send the prompt to `ollama run ...`
 
