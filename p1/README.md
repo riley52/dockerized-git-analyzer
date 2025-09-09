@@ -9,7 +9,7 @@ In this project, you'll practice using Docker and shell scripts.  You'll build a
 Learning objectives:
 * follow directions to install Docker
 * write Dockerfiles to define how to build Docker images
-* use redirection and piping techniques to send data between files/proceses
+* use redirection and piping techniques to send data between files/processes
 * write a simple bash script
 
 Before starting, please review the [general project directions](../projects.md).
@@ -56,7 +56,7 @@ It should start from the latest LTS version of Ubuntu.  Inside the
 image, you should have ollama installed, with the "gemma3:1b" model
 already pulled.
 
-Ask Geminini to explain how to install, run, and prompt ollama.  Also
+Ask Gemini to explain how to install, run, and prompt ollama.  Also
 prompt it to generate the Dockerfile for you.  Answer some questions
 about this in `ai.md`.  Brainstorm with Gemini about how to manually
 verify the Dockerfile does what you want before proceeding to part 3.
@@ -85,13 +85,13 @@ CPUs (it would be much faster on a GPU).
 Gemini might be useful with some of the following:
 * explain the concept of git remotes
 * how to compare remote branches via diff
-* how to wait a while to give a server (ollama) a chance to startup before you try to communite with it
+* how to wait a while to give a server (ollama) a chance to startup before you try to communicate with it
 * other...
 
 **Requirements:** `analyze.sh` must use each of the following in a sensible way:
  * use both `>` and `>>` (for making prompt.txt)
- * use `&` and `&>` to run `ollama serve` in the background and record it's output
- * usel `cat` and `|` to send the prompt to `ollama run ...`
+ * use `&` and `&>` to run `ollama serve` in the background and record its output
+ * use `cat` and `|` to send the prompt to `ollama run ...`
 
 ## Part 4: Docker Image: analyzer
 
@@ -104,6 +104,8 @@ branches.
 docker build -f Dockerfile.analyzer -t p1-analyzer .
 docker run p1-analyzer
 ```
+
+Your `Dockerfile.analyzer` should start from the image you created in Part 2 (`p1-ollama:latest`) so you don’t have to reinstall Ollama or re-pull the model.
 
 ## Submission
 
