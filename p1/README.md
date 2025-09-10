@@ -121,4 +121,8 @@ Your submission repo should contain the following files:
 
 ## Tester
 
-Details coming soon...
+You can run the grader *locally* with the command (in your project directory):
+```bash
+autobadger --project p1 --verbose
+```
+> Note: this runs the tester locally and is not a submission. You must push your code to your `main` branch. Our grading VM will run the same script against your most current code. Upon completion, it will push a new issue to your GitLab repository. See the `Issues` tab of your repository. It normally takes a few minutes (sometimes longer, depending on the project). See [project](https://git.doit.wisc.edu/cdis/cs/courses/cs544/f25/main/-/blob/main/projects.md?ref_type=heads) for more detail.
