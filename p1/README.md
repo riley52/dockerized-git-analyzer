@@ -1,6 +1,4 @@
-# DRAFT!  Don't start yet.
-
-# P1 (3% of grade): Docker-Based Tools
+# P1 (3% of grade): Dockerized Git Analyzer
 
 ## Overview
 
