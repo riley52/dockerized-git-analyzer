@@ -43,7 +43,7 @@ resources.
 ### Creation
 
 At the start of each project, you must submit the [partner
-form](https://tyler.caraza-harter.com/cs544/s25/forms.html).  This
+form](https://tyler.caraza-harter.com/cs544/f25/forms.html).  This
 will indicate whether or not you have a partner (and if so, who).
 Upon a valid a submission, we'll create a repo for you and your
 partner (if any) on GitLab and email you a link.
@@ -89,7 +89,7 @@ where `repo_url` is the `https` url (minus `https://` at the beginning and `.git
 
 Ex:
 ```
-git.doit.wisc.edu/cdis/cs/courses/cs544/s25/PROJECT/NET_ID
+git.doit.wisc.edu/cdis/cs/courses/cs544/f25/PROJECT/NET_ID
 ```
 
 And where `$GITLAB_ACCESS_TOKEN` is a user-level defined access token. To create a user-level access token (only need to do this once), follow these steps:
@@ -185,7 +185,7 @@ This issue will contain the contents of `autobadger` as well as some other metad
 1. You receive a GitLab issue (within a reasonable amount of time, i.e. an hour, but normally much shorter than that)
 2. The results you see align with what you expect.
 
-If there is an issue with (1) or (2), double check your code, give it some time before you push again or [rerun your GitLab pipeline](https://piazza.com/class/m64hzy9v23v398/post/85) manually. If the issue is not resolved after a few attempts, then reach out to your [TA](https://tyler.caraza-harter.com/cs544/s25/messages.html?topic=ta) or visit us in office hours.
+If there is an issue with (1) or (2), double check your code, give it some time before you push again or [rerun your GitLab pipeline](https://piazza.com/class/m64hzy9v23v398/post/85) manually. If the issue is not resolved after a few attempts, then reach out to your [TA](https://tyler.caraza-harter.com/cs544/f25/messages.html?topic=ta) or visit us in office hours.
 
 > **NOTE**: in cases around/after the deadline, it is better manually rerun the pipeline (if you suspect that your code is fine) than to push to `main` again. We keep track of your latest push to check against the project's deadline.
 
