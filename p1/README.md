@@ -105,7 +105,18 @@ docker build -f Dockerfile.analyzer -t p1-analyzer .
 docker run p1-analyzer
 ```
 
-Your `Dockerfile.analyzer` should start from the image you created in Part 2 (`p1-ollama:latest`) so you don’t have to reinstall Ollama or re-pull the model.
+Your `Dockerfile.analyzer` should start from the image you created in
+Part 2 (`p1-ollama:latest`) so you don’t have to reinstall Ollama or
+re-pull the model.
+
+Note: during testing, we may want to build your second Docker image on
+bases other than your first image, so your `FROM` line should make use
+of a `${PROJECT}` env variable.  You can define the environment
+variable with a default like this, at the top of your Dockerfile:
+
+```
+ARG PROJECT=p1
+```
 
 ## Submission
 
