@@ -74,7 +74,7 @@ of across the whole system), then install them as follows:
 sudo apt install python3-venv
 python3 -m venv venv
 source venv/bin/activate
-pip3 install -r requirements.txt
+pip3 install -r requirements-dev.txt
 ```
 
 > **NOTE**: Do NOT touch or edit `submit.sh`, `.gitlab-ci.yml` in your repository. These files are used to automate grading. Editing them could hinder your ability to submit properly.
@@ -185,7 +185,7 @@ This issue will contain the contents of `autobadger` as well as some other metad
 1. You receive a GitLab issue (within a reasonable amount of time, i.e. an hour, but normally much shorter than that)
 2. The results you see align with what you expect.
 
-If there is an issue with (1) or (2), double check your code, give it some time before you push again or [rerun your GitLab pipeline](https://piazza.com/class/m64hzy9v23v398/post/85) manually. If the issue is not resolved after a few attempts, then reach out to your [TA](https://tyler.caraza-harter.com/cs544/f25/messages.html?topic=ta) or visit us in office hours.
+If there is an issue with (1) or (2), double check your code, give it some time before you push again or [rerun your GitLab pipeline](https://piazza.com/class/merk8zm4in1ib/post/38) manually. If the issue is not resolved after a few attempts, then reach out to your [TA](https://tyler.caraza-harter.com/cs544/f25/messages.html?topic=ta) or visit us in office hours.
 
 > **NOTE**: in cases around/after the deadline, it is better manually rerun the pipeline (if you suspect that your code is fine) than to push to `main` again. We keep track of your latest push to check against the project's deadline.
 
