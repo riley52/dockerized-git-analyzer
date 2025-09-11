@@ -29,7 +29,7 @@ Carefully follow the directions here to install Docker on your virtual machine: 
 
 Notes:
 * There are several different approaches described under "Installation methods".  Use the directions under "Install using the apt repository".  Make sure you don't keep going after you reach "Install from a package".
-* The first step under "Install Docker Engine" has two options: "Latest" or "Specific version".  Choose **"Specific version"** (Docker: 28.4.0, Docker Compose: 2.39.2).
+* The first step under "Install Docker Engine" has two options: "Latest" or "Specific version".  Choose **"Specific version"** (`VERSION_STRING=5:28.4.0-1~ubuntu.24.04~noble`).
 
 To avoid needing to run every Docker command with root, there are a few more steps you should do here:
 https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user
