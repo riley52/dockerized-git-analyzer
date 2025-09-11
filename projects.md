@@ -20,8 +20,7 @@ not attended.**
 * copying code then changing it is still copying and thus not allowed
 
 **ChatGPT, Large Language Models, Interactive Tools**
-* use of the tools is permitted, with proper citation
-* a "chats" directory should contain screenshots or PDFs of any chats, in their entirety.  Name them as chat1.png, chat2.png, etc.  PDF and JPG formats are also permitted.
+* policy will vary by project (please check carefully each time!)
 
 **Other Online Resources**
 * you **may not** use any online resource intended to provide solutions specific to CS 544
