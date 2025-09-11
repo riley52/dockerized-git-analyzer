@@ -15,6 +15,7 @@ Before starting, please review the [general project directions](../projects.md).
 ## Corrections/Clarifications
 
 * [2025.09.11] Updated `autobadger` to cover more cases for `apt-get` and `git diff` checks. This doesn't affect already submitted solutions.
+* [2025.09.11] Added some clarifications in `p1.md`. This doesn't affect already submitted solutions.
 
 ## AI Usage
 
@@ -28,8 +29,7 @@ Carefully follow the directions here to install Docker on your virtual machine: 
 
 Notes:
 * There are several different approaches described under "Installation methods".  Use the directions under "Install using the apt repository".  Make sure you don't keep going after you reach "Install from a package".
-* The first step under "Install Docker Engine" has two options: "Latest" or "Specific version".  Choose **"Specific version"**.
-* Here is the command to get the required version: `sudo apt-get install docker-ce=5:28.4.0-1~ubuntu.24.04~noble docker-ce-cli=5:28.4.0-1~ubuntu.24.04~noble containerd.io docker-buildx-plugin docker-compose-plugin`.
+* The first step under "Install Docker Engine" has two options: "Latest" or "Specific version".  Choose **"Specific version"** (Docker: 28.4.0, Docker Compose: 2.39.2).
 
 To avoid needing to run every Docker command with root, there are a few more steps you should do here:
 https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user
@@ -54,8 +54,13 @@ It should start from the latest LTS version of Ubuntu.  Inside the
 image, you should have ollama installed, with the "gemma3:1b" model
 already pulled.
 
+> Ollama is a lightweight library for running and interacting with local language models.  
+
 Ask Gemini to explain how to install, run, and prompt ollama.  Also
-prompt it to generate the Dockerfile for you.  Answer some questions
+prompt it to generate the Dockerfile for you.  
+> Like all LLMs, it's not a given that Gemini be correct--you might have to re-prompt it, do some back-and-forth and/or manual verification.
+
+Answer some questions
 about this in `ai.md`.  Brainstorm with Gemini about how to manually
 verify the Dockerfile does what you want before proceeding to part 3.
 
