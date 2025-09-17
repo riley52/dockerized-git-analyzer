@@ -14,6 +14,11 @@ source venv/bin/activate
 pip install grpcio-tools==1.74.0 grpcio==1.74.0 protobuf==6.32.1 aider-install
 ```
 
+### To generate grpc code
+```python3
+python3 -m grpc_tools.protoc -I=. --python_out=. --grpc_python_out=. ????.proto
+```
+
 ### Initial code
 
 ```python3
