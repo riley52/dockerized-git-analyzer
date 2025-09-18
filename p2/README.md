@@ -26,8 +26,7 @@ Learning objectives:
 Before starting, please review the [general project directions](../projects.md).
 
 ## Aider
-Starting from Project 2, we require you to use Aider, an AI tool that help you code.
-The first part of this project is to set up Aider. It allows you to ask LLM models specific questions about the project, and Aider is able to directly modify your code. Since using it takes money, we will give you $50 of credits for it. Note that you will be using Aider for the rest of the assignments, use the credits wisely. To redeem the Google Cloud credits, for Lec001, please refer to this "[link](https://canvas.wisc.edu/courses/478879/discussion_topics/2237793)". For Lec002, please refer to this "[link](https://canvas.wisc.edu/courses/478879/discussion_topics/2237941)". Once you redeemed your credits, please follow this "[link](https://git.doit.wisc.edu/YYANG682/aider_instr/-/blob/main/Introduction%20To%20Aider.md)" to setup Aider.
+Starting from Project 2, we require you to use Aider, an AI tool that help you code. The first part of this project is to set up Aider. It allows you to ask LLM models specific questions about the project, and Aider is able to directly modify your code. Since using it takes money, we will give you $50 of credits for it. Note that you will be using Aider for the rest of the assignments, use the credits wisely. To redeem the Google Cloud credits, for Lec001, please refer to this "[link](https://canvas.wisc.edu/courses/478879/discussion_topics/2237793)". For Lec002, please refer to this "[link](https://canvas.wisc.edu/courses/478879/discussion_topics/2237941)". Once you redeemed your credits, please follow this "[link](https://git.doit.wisc.edu/YYANG682/aider_instr/-/blob/main/Introduction%20To%20Aider.md)" to setup Aider.
 
 To verify your Aider is set up correctly, run the following:
 ```bash
