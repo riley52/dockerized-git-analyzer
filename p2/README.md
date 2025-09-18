@@ -26,17 +26,19 @@ Learning objectives:
 Before starting, please review the [general project directions](../projects.md).
 
 ## Aider
+Starting from Project 2, we require you to use Aider, an AI tool that help you code.
 The first part of this project is to set up Aider. It allows you to ask LLM models specific questions about the project, and Aider is able to directly modify your code. Since using it takes money, we will give you $50 of credits for it. Note that you will be using Aider for the rest of the assignments, use the credits wisely. To redeem the Google Cloud credits, for Lec001, please refer to this [link](https://canvas.wisc.edu/courses/478879/discussion_topics/2237793). For Lec002, please refer to this [link](https://canvas.wisc.edu/courses/478879/discussion_topics/2237941). Once you redeemed your credits, please follow this [link](https://git.doit.wisc.edu/YYANG682/aider_instr/-/blob/main/Introduction%20To%20Aider.md) to setup Aider.
 
 To verify your Aider is set up correctly, run the following:
 ```bash
-# replace /path/to/p2 with path to your p2 repo
-cd /path/to/p2
+# replace /path/to/p2_NETID with path to your p2 repo for submission
+cd /path/to/p2_NET_ID
 
 # export the Gemini API key you obtained 
 export GEMINI_API_KEY=...
 
 # start Aider
+# !!! Make sure you run Aider in your own github repo for submission.
 aider --model gemini/gemini-2.5-flash --no-gitignore
 
 # try to ask aider a question:
@@ -44,9 +46,49 @@ aider --model gemini/gemini-2.5-flash --no-gitignore
 
 There are ... in your working directory.
 
-# to quit aider
+# Then quit aider
 Ctrl+d
 ```
+
+As you ask questions to Aider, your prompts will be recorded in `./.aider.input.history`, and the prompts along with answers will be stored in `./.aider.chat.history.md` (you might need to run `ls -al` to see the files). Those two files will be stored in the working directory where you started `Aider`. For instance, if you run it in `~/`, then the files will be in `~/` directory.
+
+For this project, you should run `Aider` in your own repository which is used for submission. In addition, you should also add your chat history with Aider to your repo. To do this, please follow the following steps:
+
+```bash
+cd /path/to/p2_NET_ID
+git add .aider.chat.history.md .aider.input.history
+git commit -m "Added Aider history"
+git push
+```
+
+Whenever `Aider` helps you modify a file in the repo, it will create a commit automatically. For instance:
+
+```bash
+> Please help me remove WORK_DIR in Dockerfile. 
+
+Dockerfile.cache
+Add file to the chat? (Y)es/(N)o/(D)on't ask again [Yes]: Yes                                                              
+I will remove the WORKDIR line from Dockerfile.cache.                                                                      
+                      
+Dockerfile.cache                                                                                                           
+<<<<<<< SEARCH                                                                                                             
+# Set the working directory in the container                                                                               
+WORKDIR /app                                                                                                               
+=======                                                                                                                    
+>>>>>>> REPLACE                                                                                                            
+Tokens: 2.8k sent, 47 received. Cost: $0.0011 message, $0.0011 session.
+Applied edit to Dockerfile.cache
+Commit 460c354 chore: Remove WORKDIR line from Dockerfile.cache  
+You can use /undo to undo and discard each aider commit.
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Dockerfile.cache 
+```
+
+The output below shows that `Aider` creates a commit for the change.
+```bash
+Commit 460c354 chore: Remove WORKDIR line from Dockerfile.cache  
+```
+Now, you just need to call `git push` then the changes will be reflected in GitLab.
 
 Try to play with other commands in Aider, e.g. `/ask`, `/code`, `/add`, etc.. Below are a few examples:
 
@@ -98,12 +140,18 @@ Tokens: 2.7k sent, 83 received. Cost: $0.0011 message, $0.0011 session.
 requirements-dev.txt
 ```
 
-As you ask questions to Aider, your prompts will be recorded in `./.aider.input.history`, and the prompts along with answers will be stored in `./.aider.chat.history.md` (you might need to run `ls -al` to see the files). Do note that you are NOT allowed to directly copy-paste the assignment description to Aider.
+## DOs and DONTs on using Aider
+DOs:
+- You can use Aider to explain the project to you.
+- You can use Aider to generate code for you.
+- You can use Aider to help you debug your code.
 
-## Rules on using Aider
+DONTs:
+- **Don't paste the whole project description into Aider** - not only it costs more credits, but also will **get your grades deducted**. Instead, you should read the project description first, then put your own phrasing into the prompt.
 - The AI model we are using is not 100% reliable - don't fully trust every line of code it writes, and you should be responsible for debugging.
-- Don’t use Aider to do everything.
-- Don't paste the whole project description into Aider - not only it costs more credits, but also will get your grades deducted. Instead, you should read the project description first, then put your own phrasing into the prompt.
+
+**Once you finish each project, you are required to submit the chat history (`./.aider.input.history` and `./.aider.chat.history.md`). Plagiarism check will be applied to the prompts.**
+
 
 
 ## Introduction
@@ -243,7 +291,7 @@ Specifications:
 Read the directions [here](../projects.md) about how to create the
 repo.
 
-Please add `.aider.input.history` to your repo, and fill in the `aider.md` file.
+Please add `.aider.input.history`, and `./.aider.chat.history.md` to your repo, and fill in the `aider.md` file.
 
 You have some flexibility about how you write your code, but we must be able to run it like this:
 
