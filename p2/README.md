@@ -100,6 +100,11 @@ requirements-dev.txt
 
 As you ask questions to Aider, your prompts will be recorded in `./.aider.input.history`, and the prompts along with answers will be stored in `./.aider.chat.history.md` (you might need to run `ls -al` to see the files). Do note that you are NOT allowed to directly copy-paste the assignment description to Aider.
 
+## Rules on using Aider
+- The AI model we are using is not 100% reliable - don't fully trust every line of code it writes, and you should be responsible for debugging.
+- Don’t use Aider to do everything.
+- Don't paste the whole project description into Aider - not only it costs more credits, but also will get your grades deducted. Instead, you should read the project description first, then put your own phrasing into the prompt.
+
 
 ## Introduction
 You'll need to write code and Dockerfiles to start 5 containers like this:
