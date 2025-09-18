@@ -1,5 +1,3 @@
-# DRAFT.  Don't start yet!
-
 # P2 (3% of grade): gRPC and Containers
 
 ## Overview
@@ -15,37 +13,95 @@ set of containers to get the data necessary to answer queries.  The
 second set of containers will have built-in LRU caches to reduce load
 on the storage containers.
 
+You will also learn and try to use [Aider](https://aider.chat/) for your
+assignment. Aider is a useful tool that allows you to program with help of
+LLM APIs.
+
 Learning objectives:
 * communicate via gRPC
 * tolerate failures with replication and retries
 * implement an LRU cache
+* learn and use Aider
 
 Before starting, please review the [general project directions](../projects.md).
 
-## Corrections/Clarifications
+## Aider
+The first part of this project is to set up Aider. It allows you to ask LLM models specific questions about the project, and Aider is able to directly modify your code. Since using it takes money, we will give you $50 of credits for it. Note that you will be using Aider for the rest of the assignments, use the credits wisely. To redeem the Google Cloud credits, for Lec001, please refer to this [link](https://canvas.wisc.edu/courses/478879/discussion_topics/2237793). For Lec002, please refer to this [link](https://canvas.wisc.edu/courses/478879/discussion_topics/2237941). Once you redeemed your credits, please follow this [link](https://git.doit.wisc.edu/YYANG682/aider_instr/-/blob/main/Introduction%20To%20Aider.md) to setup Aider.
 
-### Update (Feb 11, 2024)
-
-Be sure that your installed `autobadger` is on version `0.1.3`. You can print the version using
-
+To verify your Aider is set up correctly, run the following:
 ```bash
-autobadger --info
+# replace /path/to/p2 with path to your p2 repo
+cd /path/to/p2
+
+# export the Gemini API key you obtained 
+export GEMINI_API_KEY=...
+
+# start Aider
+aider --model gemini/gemini-2.5-flash --no-gitignore
+
+# try to ask aider a question:
+> /ask what is in my current working directory?
+
+There are ... in your working directory.
+
+# to quit aider
+Ctrl+d
 ```
 
-See [projects.md](https://git.doit.wisc.edu/cdis/cs/courses/cs544/s25/main/-/blob/main/projects.md#testing) for more information.
+Try to play with other commands in Aider, e.g. `/ask`, `/code`, `/add`, etc.. Below are a few examples:
+
+```bash
+> /code help me create a python file that prints hello world in current working directory                                  
+
+I will create a new Python file named hello_world.py in your current working directory that prints "hello world".          
+
+Here is the SEARCH/REPLACE block for the new file:                                                                         
+
+                                                                                                                           
+hello_world.py                                                                                                             
+<<<<<<< SEARCH                                                                                                             
+=======                                                                                                                    
+print("hello world")                                                                                                       
+>>>>>>> REPLACE                                                                                                            
+                                                                                                                           
+python3 hello_world.py                                                                                                     
+
+Tokens: 2.7k sent, 70 received. Cost: $0.0011 message, $0.0011 session.
+
+hello_world.py
+Create new file? (Y)es/(N)o [Yes]: Yes                                                                                     
+Applied edit to hello_world.py
+Commit cd03230 feat: Create hello_world.py script                
+
+python3 hello_world.py
+Run shell command? (Y)es/(N)o/(D)on't ask again [Yes]: No                                                                  
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+hello_world.py 
+```
+
+```bash
+> /add requirements-dev.txt                                                                                                
+
+Added requirements-dev.txt to the chat
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+requirements-dev.txt                                                                                                       
+> What does requirements-dev.txt I just added do?                                                                          
+
+The requirements-dev.txt file specifies a Python package named autobadger to be installed as a development dependency. It  
+instructs pip to fetch this package directly from a GitLab repository using a specific token for authentication and to use 
+the master branch. This is typically used to install tools necessary for development, testing, or CI/CD, but not for the   
+application's runtime.                                                                                                     
 
 
-### Update (Feb 20, 2024)
+Tokens: 2.7k sent, 83 received. Cost: $0.0011 message, $0.0011 session.
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+requirements-dev.txt
+```
 
-We updated `autobadger` to better handle load balancing for Q5 and make it less prone to breakage.
-
-It also was improved some of the error messaging surfaced back to the user.
-
-Be sure that your installed `autobadger` is on version `0.1.4`.
+As you ask questions to Aider, your prompts will be recorded in `./.aider.input.history`, and the prompts along with answers will be stored in `./.aider.chat.history.md` (you might need to run `ls -al` to see the files). Do note that you are NOT allowed to directly copy-paste the assignment description to Aider.
 
 
 ## Introduction
-
 You'll need to write code and Dockerfiles to start 5 containers like this:
 
 <img src="arch.png" width=600>
@@ -181,6 +237,8 @@ Specifications:
 
 Read the directions [here](../projects.md) about how to create the
 repo.
+
+Please add `.aider.input.history` to your repo, and fill in the `aider.md` file.
 
 You have some flexibility about how you write your code, but we must be able to run it like this:
 
