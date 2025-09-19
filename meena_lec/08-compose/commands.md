@@ -3,7 +3,7 @@
 pip3 freeze
 pip3 freeze > requirements.txt
 docker build . -t jupyter_demo
-docker run -d localhost:7000:8000 jupyter_demo
+docker run -d -p localhost:7000:8000 jupyter_demo
 docker ps
 curl localhost:7000
 curl localhost:7001   
