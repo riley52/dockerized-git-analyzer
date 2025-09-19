@@ -37,4 +37,7 @@ type(s)
 len(s)
 pb = math_pb2.MultReq(x=2, y=654321654321) # ValueError
 # Why ValueError? Both Python and gRPC use variable length encoding for integers. Remember in Python we don't have any limits for integer size. But other programming languages (like Java) have limits. To facilitate communication between languges they enforced the caps.
+
+rsp = math_pb2.MultReq.FromString(s)
+print(rsp)
 ```
