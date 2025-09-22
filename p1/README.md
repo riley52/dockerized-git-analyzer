@@ -14,6 +14,7 @@ Before starting, please review the [general project directions](../projects.md).
 
 ## Corrections/Clarifications
 
+* [2025.09.22] Updated `autobadger` to `1.0.4` to allow multiple versions of `docker`.
 * [2025.09.15] Updated `autobadger` to `1.0.3` to allow multi-line `apt-get`.
 * [2025.09.11] Updated `autobadger` to cover more cases for `apt-get` and `git diff` checks. This doesn't affect already submitted solutions.
 * [2025.09.11] Added some clarifications in `p1.md`. This doesn't affect already submitted solutions.
