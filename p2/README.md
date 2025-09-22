@@ -28,10 +28,14 @@ Before starting, please review the [general project directions](../projects.md).
 ## AI Usage
 
 You will do this project with Aider, a terminal-based AI-assisted
-coding tool.  Similar tools are Claude Code, Codex, Gemini CLI.  To
-install Aider, use pip to install the Aider installer program (perhaps
-in a virtual env): `pip3 install aider-install`.  Then, run the
-installer itself: `aider-install`.
+coding tool.  Similar tools are Claude Code, Codex, Gemini CLI.
+
+Fill in question answers about your interactions with Aider as you go
+in [`ai.md`](ai.md).
+
+To install Aider, use pip to install the Aider installer program
+(perhaps in a virtual env): `pip3 install aider-install`.  Then, run
+the installer itself: `aider-install`.
 
 Aider can be use in combination with different AI models.  For this
 project, you are required to use `gemini-2.5-flash`.  To get access:
@@ -39,6 +43,8 @@ project, you are required to use `gemini-2.5-flash`.  To get access:
 * create an API key, and copy it
 * store the key in an environment variable, like this: `export GEMINI_API_KEY="your-api-key-here"`.  You may want to put this in `~/.bashrc` so it runs with every new bash session (or whatever file is equivalent if you are using a different shell)
 * follow the directions for [section 1](https://canvas.wisc.edu/courses/478879/discussion_topics/2237793) or [section 2](https://canvas.wisc.edu/courses/478879/discussion_topics/2237941) to link it to your Google Cloud credits.
+
+We provide more detailed documentation [here](../aider_intro).
 
 Keep an eye on your credit consumption so you don't use more than $5 for this project, as we will need credits for other projects too.  It probably won't be difficult to complete the project in <$5, so you will likely have credits to experiment as well, if you like.  If you are running too low on credits, you will need to start writing more code manually.
 
@@ -48,129 +54,33 @@ After `cd`ing to your the directory where you cloned the repo for your project, 
 aider --model gemini/gemini-2.5-flash --no-gitignore
 ```
 
-TODO: shorten the following...
+You ran type `/help` to learn about different commands.  Most importantly:
 
-# try to ask aider a question:
-> /ask what is in my current working directory?
+* `/code` switch to coding mode, where you can prompt it to modify files on your behalf
+* `/add` to give it permission to edit an additional file
+* `/ask` to ask questions about the code without making changes
 
-There are ... in your working directory.
+As you ask questions to Aider, your prompts will be recorded in
+`./.aider.input.history`, and the prompts along with answers will be
+stored in `./.aider.chat.history.md` (you need to run `ls -al` to see
+these files).  You will need to commit and push these files as part of
+your final submission (normally Aider tries to exclude them from
+commits, which is why you must launch with `--no-gitignore`).
 
-# Then quit aider
-Ctrl+d
-```
+### Requirements
 
-As you ask questions to Aider, your prompts will be recorded in `./.aider.input.history`, and the prompts along with answers will be stored in `./.aider.chat.history.md` (you might need to run `ls -al` to see the files). Those two files will be stored in the working directory where you started `Aider`. For instance, if you run it in `~/`, then the files will be in `~/` directory.
-
-For this project, you should run `Aider` in your own repository which is used for submission. In addition, you should also add your chat history with Aider to your repo. To do this, please follow the following steps (only after you have run Aider and asked a question):
-
-```bash
-cd /path/to/p2_NET_ID
-git add .aider.chat.history.md .aider.input.history
-git commit -m "Added Aider history"
-git push
-```
-
-Whenever `Aider` helps you modify a file in the repo, it will create a commit automatically. For instance:
-
-```bash
-> Please help me remove WORK_DIR in Dockerfile.cache
-
-Dockerfile.cache
-Add file to the chat? (Y)es/(N)o/(D)on't ask again [Yes]: Yes                                                              
-I will remove the WORKDIR line from Dockerfile.cache.
-
-Dockerfile.cache     
-<<<<<<< SEARCH                                                                                                             
-# Set the working directory in the container                                                                               
-WORKDIR /app                                                                                                               
-=======                                                                                                                    
->>>>>>> REPLACE                                                                                                            
-Tokens: 2.8k sent, 47 received. Cost: $0.0011 message, $0.0011 session.
-Applied edit to Dockerfile.cache
-Commit 460c354 chore: Remove WORKDIR line from Dockerfile.cache  
-You can use /undo to undo and discard each aider commit.
-───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-Dockerfile.cache 
-```
-
-The output below shows that `Aider` creates a commit for the change.
-```bash
-Commit 460c354 chore: Remove WORKDIR line from Dockerfile.cache  
-```
-Now, you just need to call `git push` then the changes will be reflected in GitLab.
-
-In this project, we require you to use Aider to modify your code at least 5 times. In other words, there should be at least 5 git commits generated by Aider - don't forget to push the commits.
-
-Try to play with other commands in Aider, e.g. `/ask`, `/code`, `/add`, etc.. Below are a few examples:
-
-```bash
-> /code help me create a python file that prints hello world in current working directory                                  
-
-I will create a new Python file named hello_world.py in your current working directory that prints "hello world".          
-
-Here is the SEARCH/REPLACE block for the new file:                                                                         
-
-                                                                                                                           
-hello_world.py                                                                                                             
-<<<<<<< SEARCH                                                                                                             
-=======                                                                                                                    
-print("hello world")                                                                                                       
->>>>>>> REPLACE                                                                                                            
-                                                                                                                           
-
-
-Tokens: 2.7k sent, 70 received. Cost: $0.0011 message, $0.0011 session.
-
-hello_world.py
-Create new file? (Y)es/(N)o [Yes]: Yes                                                                                     
-Applied edit to hello_world.py
-Commit cd03230 feat: Create hello_world.py script                
-
-python3 hello_world.py
-Run shell command? (Y)es/(N)o/(D)on't ask again [Yes]: No                                                                  
-───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-hello_world.py 
-```
-
-```bash
-> /add requirements-dev.txt                                                                                                
-
-Added requirements-dev.txt to the chat
-───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-requirements-dev.txt                                                                                                       
-> What does requirements-dev.txt I just added do?                                                                          
-
-The requirements-dev.txt file specifies a Python package named autobadger to be installed as a development dependency. It  
-instructs pip to fetch this package directly from a GitLab repository using a specific token for authentication and to use 
-the master branch. This is typically used to install tools necessary for development, testing, or CI/CD, but not for the   
-application's runtime.                                                                                                     
-
-
-Tokens: 2.7k sent, 83 received. Cost: $0.0011 message, $0.0011 session.
-───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-requirements-dev.txt
-```
-
-## DOs and DONTs on using Aider
 DOs:
-- You can use Aider to explain the project to you.
-- You can use Aider to generate code for you.
-- You can use Aider to help you debug your code.
+- Use gemini-2.5-flash
+- Break your work into many prompts (to get full credit, we expect at least 10 total commits, with at least 5 of those co-authored by Aider according to your git history)
+- Write short prompts, at most ~200 words
+- Express prompts using your own phrasing
+- Write code manually on occasion when Aider is struggling and you can do things yourself faster
+- Submit (commit+push) the Aider history files described above
 
-DONTs:
-- **Don't paste the whole project description into Aider** - not only it costs more credits, but also will **get your grades deducted**. Instead, you should read the project description first, then put your own phrasing into the prompt.
-- The AI model we are using is not 100% reliable - don't fully trust every line of code it writes, and you should be responsible for debugging.
-
-**Once you finish each project, you are required to submit the chat history (`./.aider.input.history` and `./.aider.chat.history.md`). Plagiarism check will be applied to the prompts.**
-
-
-Summary:
-1. Run Aider with command: `aider --model gemini/gemini-2.5-flash --no-gitignore`
-2. Prompt Aider, and make sure the chat history is generated (`.aider.input.history` and `.aider.chat.history.md`).
-3. Use `git add` to add the two chat history files into your git repo for submission
-4. As you work on your project, make sure to let Aider modify your code at least 5 times, corresponding to 5 commits, and `git push` the commits to GitLab. Remember to make sure Aider outputs something like `Commit 460c354 chore: Remove WORKDIR line from Dockerfile.cache` (this is just an example - your actual commit will be different based on what you prompted Aider). This is to allow you to get yourself familiar with using Aider.
-5. In addition to the commits generated by Aider, you should `git commit` at least 10 times, to show incremental development of the project.
-
+DON'Ts:
+- Use models others than Use gemini-2.5-flash
+- Copy/paste some or all of the project spec (we'll run simularity detection between your prompts and our spec)
+- Submit code you don't understand (either prompt Aider to use other approaches you are familiar with, or read on your own to understand Aider-generated code)
 
 ## Introduction
 You'll need to write code and Dockerfiles to start 5 containers like this:
@@ -309,11 +219,10 @@ Specifications:
 Read the directions [here](../projects.md) about how to create the
 repo.
 
-Please add `.aider.input.history`, and `./.aider.chat.history.md` to your repo, and fill in the `aider.md` file.
-
-Make sure to let Aider commit at least 5 times, and you commit at least 10 times.
-
-You have some flexibility about how you write your code, but we must be able to run it like this:
+Please add `.aider.input.history`, and `./.aider.chat.history.md` to
+your repo, and fill in the `ai.md` file.  Otherwise you have some
+flexibility about how you write your code, but we must be able to run
+it like this:
 
 ```
 docker build . -f Dockerfile.cache -t p2-cache
@@ -334,4 +243,6 @@ autobadger --project=p2 --verbose
 
 The `--verbose` flag will print more information to the console as your tests are running.
 
-Pushing to `main` will submit your project and we will grade your code on `main` from a remote VM. A GitLab issue should be pushed to your repository shortly after you submit.
+Pushing to `main` will submit your project and we will grade your code
+on `main` from a remote VM. A GitLab issue should be pushed to your
+repository shortly after you submit.
