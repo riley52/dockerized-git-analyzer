@@ -17,14 +17,23 @@ curl localhost:7000/lab
 ssh -L localhost:8080:localhost:7000
 ```
 
-### Docker compose
+### Docker compose demo
 ```python3
 python3 -m venv venv
 source venv/bin/activate
+pip install -r requirements.txt
 
+# GRPC
+python3 -u server.py > server_out &
+python3 client.py 5440 # repeat multiple times
+
+docker build -t . counter
+docker run -d -p 127.0.0.1:4321:5440 counter
+```
+
+```
 docker compose up
 docker compose ps
-docker compose kill
-
+docker compose down
 ```
 
