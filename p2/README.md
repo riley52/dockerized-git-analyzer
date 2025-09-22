@@ -79,7 +79,7 @@ DOs:
 
 DON'Ts:
 - Use models others than Use gemini-2.5-flash
-- Copy/paste some or all of the project spec (we'll run simularity detection between your prompts and our spec)
+- Copy/paste some or all of the text of the project spec (we'll run simularity detection between your prompts and our spec).  Exceptions: you may copy starter code and names, like "<PROJECT>-dataset-1:5000" or "grpc.RpcError"
 - Submit code you don't understand (either prompt Aider to use other approaches you are familiar with, or read on your own to understand Aider-generated code)
 
 ## Introduction
@@ -119,9 +119,7 @@ alternate between the two dataset containers to balance the load.  If
 one dataset server is down, temporarily or long run, the cache server
 should attempt to use the other dataset server to obtain the result.
 
-**Hint 1:** you should test your gRPC server before working on the HTTP/caching server.  Testing the gRPC server independently will probably involve writing some simple client programs beyond what we ask you to do.
-
-**Hint 2:** think about whether there is any .sh script that will help you quickly test code changes.  For example, you may want it to rebuild your Dockerfiles, cleanup an old Compose cluster, and deploy a new cluster.
+**Hint:** think about whether there is any .sh script that will help you quickly test code changes.  For example, you may want it to rebuild your Dockerfiles, cleanup an old Compose cluster, and deploy a new cluster.
 
 ## Part 1: gRPC Server (Dataset Layer)
 
@@ -143,12 +141,16 @@ server.wait_for_termination()
 
 The server should read Madison addresses from "addresses.csv.gz" (downloaded from https://data-cityofmadison.opendata.arcgis.com/datasets/a72d02a4fda34327ae68dd0c2fd07455_20/explore) prior to the first request so it is ready to return addresses.  Given a zipcode, it should return "limit" number of addresses (return the first ones according to an alphanumeric sort).
 
+**AI Requirement**: use `/ask` to ask Aider about different approaches you could choose from to read the dataset.  Comment in `ai.md` about what you chose, and why.
+
 Create a Dockerfile.dataset that lets you build a Docker image with your code
 and any necessary resources.  Note that we won't install any Python
 packages (such as the gRPC tools) on our test VM, so it is important
 that compiling your .proto file is one of the steps that happens
 during Docker build.  Your Dockerfile should also directly copy in the
 dataset at build time.
+
+**AI Requirement**: use Aider to write a simple program to test your dataset.py server before moving on.  Read the program generated, and briefly describe what is being tested in `ai.md` before proceeding.
 
 ## Part 2: HTTP Server (Cache Layer)
 
@@ -213,6 +215,8 @@ Specifications:
 * if an HTTP request specifies a limit >8, we will not be able to use the cache to respond to the request, but you should still add the first 8 addresses to the cache (if not already present)
 * caching should allow the HTTP servers to continue to function in a limited capacity even if all the dataset servers are down
 * the "source" entry should be "cache" (no gRPC call necessary), or "1" or "2" (got the data from a dataset server)
+
+**AI Requirement**: ask Aider for suggestions to make your code more efficient, and comment about this in `ai.md`.
 
 ## Submission
 
